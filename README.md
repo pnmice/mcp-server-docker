@@ -24,7 +24,43 @@ https://github.com/user-attachments/assets/65e35e67-bce0-4449-af7e-9f4dd773b4b3
 
 ## 🏎️ Quickstart
 
+
+
 ### Install
+
+```
+pip install uv
+```
+
+```
+brew install uv
+```
+
+```
+cd mcp-server-docker
+uv tool install .
+```
+
+Forcing a reinstall (e.g. after pulling new changes):
+```
+uv tool install --force --reinstall .
+```
+
+#### Claude code
+
+MacOS (with Docker Desktop):
+```
+claude mcp add mcp-server-docker --env DOCKER_HOST=unix:///Users/youruser/.docker/run/docker.sock -- uvx mcp-server-docker
+```
+
+```
+claude mcp add mcp-server-docker -- uvx mcp-server-docker
+```
+
+Support ~/.ssh/config aliases:
+```
+claude mcp add mcp-server-docker-shainy --env DOCKER_HOST=ssh://your-ssh-config-alias -- uvx mcp-server-docker
+```
 
 #### Claude Desktop
 
@@ -194,7 +230,9 @@ details, see
 
 This MCP server can connect to a remote Docker daemon over SSH.
 
-Simply set a `ssh://` host URL in the MCP server definition:
+#### Using full SSH URLs
+
+Set a `ssh://` host URL with username and hostname in the MCP server definition:
 
 ```
 "mcpServers": {
@@ -209,6 +247,26 @@ Simply set a `ssh://` host URL in the MCP server definition:
   }
 }
 ```
+
+#### Using SSH config aliases
+
+You can also use SSH config aliases defined in your `~/.ssh/config` file:
+
+```
+"mcpServers": {
+  "mcp-server-docker": {
+    "command": "uvx",
+    "args": [
+      "mcp-server-docker"
+    ],
+    "env": {
+      "DOCKER_HOST": "ssh://your-ssh-config-alias"
+    }
+  }
+}
+```
+
+The server will automatically resolve SSH config aliases to their full connection details (hostname, username, port) from your SSH configuration.
 
 ## 💻 Development
 
